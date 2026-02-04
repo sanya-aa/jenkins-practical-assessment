@@ -23,17 +23,18 @@ pipeline {
             }
         }
 
-        stage('Package') {
-            steps {
-                echo 'Packaging build artifacts...'
-                sh 'tar -czf app.tar.gz dist/'
-            }
-        }
+       stage('Package') {
+           steps {
+              echo 'Packaging build artifacts...'
+              sh 'tar -czf app.tar.gz *'
+           }
+       }
+
 
         stage('Archive') {
             steps {
                 echo 'Archiving artifacts...'
-                archiveArtifacts artifacts: '**/*.tar.gz', allowEmptyArchive: true
+                archiveArtifacts artifacts: 'app.tar.gz', allowEmptyArchive: false
             }
         }
     }
