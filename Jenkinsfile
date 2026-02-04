@@ -1,21 +1,10 @@
 pipeline {
-    agent { label 'agent' } // runs on your agent node
-    environment {
-        GITHUB_TOKEN = credentials('github-token') // secure token reference
-    }
+    agent { label 'agent' }
     stages {
-
         stage('Checkout') {
             steps {
-                checkout([$class: 'GitSCM',
-                    branches: [[name: 'main']], // default branch
-                    doGenerateSubmoduleConfigurations: false,
-                    extensions: [],
-                    userRemoteConfigs: [[
-                        url: 'https://github.com/<your-username>/jenkins-practical-assessment.git',
-                        credentialsId: 'github-token'
-                    ]]
-                ])
+                // Simple public repo checkout
+                git branch: 'main', url: 'https://github.com/sanya-aa/jenkins-practical-assessment.git'
             }
         }
 
@@ -30,14 +19,14 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Running tests...'
-                sh 'npm test' // assumes your repo has a test script
+                sh 'npm test'
             }
         }
 
         stage('Package') {
             steps {
                 echo 'Packaging build artifacts...'
-                sh 'tar -czf app.tar.gz dist/' // example: tar gz your build folder
+                sh 'tar -czf app.tar.gz dist/'
             }
         }
 
