@@ -23,13 +23,17 @@ pipeline {
             }
         }
 
-       stage('Package') {
-           steps {
-              echo 'Packaging build artifacts...'
-              sh 'tar -czf app.tar.gz *'
-           }
-       }
 
+        stage('Package') {
+            steps {
+              echo 'Packaging build artifacts...'
+              sh '''
+              tar -czf app.tar.gz Jenkinsfile app.js package.json package-lock.json node_modules test
+        '''
+              }
+        }
+
+    
 
         stage('Archive') {
             steps {
